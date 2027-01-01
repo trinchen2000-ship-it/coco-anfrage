@@ -387,7 +387,7 @@ app.post('/submit', upload.array('bilder', 10), async (req, res) => {
   }
 });
 // ── Cover-up-Gewinnspiel ────────────────────────────────────────
-const GEWINNSPIEL_ENDE = new Date('2027-01-17T18:00:00+01:00');
+const GEWINNSPIEL_ENDE = new Date('2027-01-31T18:00:00+01:00');
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -465,7 +465,7 @@ app.post('/gewinnspiel', (req, res, next) => {
       html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.7;color:#1a1a1a;max-width:560px">
         <p>Hallo ${esc(d.vorname)},</p>
         <p>danke für dein Vertrauen. Deine Fotos und deine Geschichte sind bei mir angekommen, und ich lese alles selbst.</p>
-        <p>Am 24. Januar gebe ich auf Instagram bei @trine_coco_lores bekannt, wer das Cover-up bekommt. Wenn du es bist, schreibe ich dir außerdem eine E-Mail.</p>
+        <p>Am 7. Februar gebe ich auf Instagram bei @trine_coco_lores bekannt, wer das Cover-up bekommt. Wenn du es bist, schreibe ich dir außerdem eine E-Mail.</p>
         <p>Liebe Grüße aus Jena<br>Trine</p>
         <p style="font-size:13px;color:#666">Coco Colours Tattoo &amp; Piercing, Teutonengasse 2, 07743 Jena<br>
         <a href="https://anfrage.coco-colours.de/teilnahmebedingungen.html" style="color:#666">Teilnahmebedingungen und Datenschutz</a></p>

@@ -154,7 +154,7 @@ input.invalid,textarea.invalid{border-color:var(--err)}
       </button>
       <a class="opt" id="start-gewinnspiel" href="/gewinnspiel" style="text-decoration:none">
         <span class="opt-ico">🖤</span>
-        <span class="opt-body"><span class="opt-name">Am Cover-up-Gewinnspiel teilnehmen</span><span class="opt-desc">Nur für ein altes Tattoo, das überdeckt werden soll. Trine verschenkt ein Cover-up, mitmachen bis 17. Januar, 18 Uhr</span></span>
+        <span class="opt-body"><span class="opt-name">Am Cover-up-Gewinnspiel teilnehmen</span><span class="opt-desc">Nur für ein altes Tattoo, das überdeckt werden soll. Trine verschenkt ein Cover-up, mitmachen bis 31. Januar, 18 Uhr</span></span>
       </a>
     </div>
   </div>
@@ -528,7 +528,7 @@ document.getElementById('start-anfrage').addEventListener('click', () => zeigeAn
 // Direkt zur Anfrage, z. B. vom Hinweis auf der Gewinnspiel-Seite
 if (location.hash === '#anfrage') zeigeAnfrage(true);
 // Nach Einsendeschluss ist die Seite wieder nur das Anfrageformular
-if (new Date() > new Date('2027-01-17T18:00:00+01:00')) {
+if (new Date() > new Date('2027-01-31T18:00:00+01:00')) {
   document.getElementById('btn-back-start').style.display = 'none';
   zeigeAnfrage(true);
 }
