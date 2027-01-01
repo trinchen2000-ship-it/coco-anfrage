@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover-up-Gewinnspiel · Trine, Coco Colours Jena</title>
+<meta name="description" content="Trine verschenkt ein Cover-up. Mitmachen bis 17. Januar 2027, 18 Uhr.">
+<link rel="stylesheet" href="/gewinnspiel.css">
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">← Zur Auswahl</a>
+
+  <div id="ende" hidden>
+    <h1>Das Gewinnspiel ist beendet.</h1>
+    <p>Einsendeschluss war der 17. Januar 2027, 18 Uhr. Wer das Cover-up bekommt, erfährst du am 24. Januar auf Instagram bei @trine_coco_lores.</p>
+    <a class="btn" href="/">Tattoo-Anfrage stellen</a>
+  </div>
+
+  <div id="danke" hidden>
+    <h1 tabindex="-1" id="danke-t">Danke für dein Vertrauen.</h1>
+    <p>Deine Fotos und deine Geschichte sind angekommen. Ich lese alles selbst.</p>
+    <p style="margin-top:.8rem">Am 24. Januar gebe ich auf Instagram bei @trine_coco_lores bekannt, wer das Cover-up bekommt.</p>
+  </div>
+
+  <div id="mitmachen">
+    <div class="intro">
+      <h1>Ich verschenke ein Cover-up.</h1>
+      <p>Du hast ein Tattoo, das du nicht mehr sehen kannst, und für ein Cover-up hat bisher das Geld gefehlt? Dann erzähl mir davon.</p>
+      <p>Einsendeschluss ist der 17. Januar, 18 Uhr. Ich wähle persönlich aus. Gezeigt wird nichts ohne dein Okay.</p>
+      <p>Deine Trine</p>
+    </div>
+
+    <form id="f" novalidate>
+      <h2>Dein altes Tattoo</h2>
+      <div class="field" id="w-alt">
+        <span class="lbl">Fotos vom alten Tattoo</span>
+        <span class="hint">Bei Tageslicht, einmal nah und einmal mit etwas Abstand. Bis zu 6 Bilder.</span>
+        <label class="up">Fotos auswählen<input type="file" id="in-alt" accept="image/*" multiple aria-label="Fotos vom alten Tattoo auswählen"></label>
+        <div class="thumbs" id="th-alt"></div>
+        <span class="err">Bitte lade mindestens ein Foto hoch.</span>
+      </div>
+      <div class="row">
+        <div class="field" id="w-koerperstelle">
+          <label class="lbl" for="koerperstelle">Körperstelle</label>
+          <input type="text" id="koerperstelle" maxlength="200" placeholder="z. B. Unterarm innen">
+          <span class="err">Bitte gib die Körperstelle an.</span>
+        </div>
+        <div class="field" id="w-groesse">
+          <label class="lbl" for="groesse">Ungefähre Größe</label>
+          <input type="text" id="groesse" maxlength="200" placeholder="z. B. 10 × 8 cm">
+          <span class="err">Bitte gib die ungefähre Größe an.</span>
+        </div>
+      </div>
+      <div class="field" id="w-geschichte">
+        <label class="lbl" for="geschichte">Deine Geschichte</label>
+        <span class="hint">Was verbindet dich mit dem Tattoo und warum möchtest du es nicht mehr sehen? Erzähl nur, was du erzählen möchtest.</span>
+        <textarea id="geschichte" maxlength="5000"></textarea>
+        <span class="err">Bitte erzähl mir kurz deine Geschichte.</span>
+      </div>
+
+      <h2>Dein Wunsch</h2>
+      <div class="field">
+        <label class="lbl" for="wunsch">Was stellst du dir stattdessen vor? <span class="opt-t">(freiwillig)</span></label>
+        <textarea id="wunsch" maxlength="3000"></textarea>
+      </div>
+      <div class="field">
+        <span class="lbl">Bilder, die dir gefallen <span class="opt-t">(freiwillig)</span></span>
+        <span class="hint">Bis zu 6 Bilder.</span>
+        <label class="up">Bilder auswählen<input type="file" id="in-wunschbilder" accept="image/*" multiple aria-label="Wunschbilder auswählen"></label>
+        <div class="thumbs" id="th-wunschbilder"></div>
+      </div>
+
+      <h2>Deine Daten</h2>
+      <div class="row">
+        <div class="field" id="w-vorname">
+          <label class="lbl" for="vorname">Vorname</label>
+          <input type="text" id="vorname" maxlength="100" autocomplete="given-name">
+          <span class="err">Bitte gib deinen Vornamen an.</span>
+        </div>
+        <div class="field" id="w-nachname">
+          <label class="lbl" for="nachname">Nachname</label>
+          <input type="text" id="nachname" maxlength="100" autocomplete="family-name">
+          <span class="err">Bitte gib deinen Nachnamen an.</span>
+        </div>
+      </div>
+      <div class="field" id="w-email">
+        <label class="lbl" for="email">E-Mail</label>
+        <input type="email" id="email" maxlength="200" autocomplete="email" inputmode="email">
+        <span class="err">Bitte gib eine gültige E-Mail-Adresse an.</span>
+      </div>
+      <div class="field">
+        <label class="lbl" for="instagram">Instagram-Name <span class="opt-t">(freiwillig)</span></label>
+        <input type="text" id="instagram" maxlength="100" autocapitalize="none" autocorrect="off">
+      </div>
+
+      <div id="w-bedingungen">
+        <label class="chk"><input type="checkbox" id="bedingungen"><span>Ich bin mindestens 18 Jahre alt und nehme die <a href="/teilnahmebedingungen.html" target="_blank">Teilnahmebedingungen</a> an. Die <a href="/teilnahmebedingungen.html#datenschutz" target="_blank">Datenschutzhinweise</a> habe ich gelesen.</span></label>
+        <span class="err" style="margin:-.5rem 0 1rem">Ohne diese Zustimmung kannst du leider nicht mitmachen.</span>
+      </div>
+      <label class="chk"><input type="checkbox" id="zeigen"><span>Trine darf die Fotos meines alten Tattoos ohne meinen Namen auf Instagram zeigen. <span class="opt-t">(freiwillig)</span></span></label>
+      <label class="chk"><input type="checkbox" id="angebot"><span>Falls ich nicht ausgewählt werde, darf Trine mir per E-Mail ein Angebot für mein Cover-up schicken. <span class="opt-t">(freiwillig)</span></span></label>
+      <p class="hint">Beide freiwilligen Zustimmungen haben keinen Einfluss auf die Auswahl. Du kannst sie jederzeit widerrufen.</p>
+
+      <button class="btn" id="senden" type="submit">Jetzt mitmachen</button>
+      <div id="fehler" role="alert"></div>
+    </form>
+  </div>
+
+  <div class="foot">
+    <p>Coco Colours Tattoo &amp; Piercing, Teutonengasse 2, 07743 Jena<br><a href="/teilnahmebedingungen.html">Teilnahmebedingungen und Datenschutz</a></p>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const ENDE = new Date('2027-01-17T18:00:00+01:00');
+if (new Date() > ENDE) { $('mitmachen').hidden = true; $('ende').hidden = false; }
+
+const MAX = 6, bilder = { alt: [], wunschbilder: [] };
+let laden = 0;
+
+// Große Handyfotos vor dem Senden verkleinern
+function verkleinern(file) {
+  return new Promise(ok => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => ok(b), 'image/jpeg', .87);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); ok(null); };
+    img.src = url;
+  });
+}
+function zeichnen(art) {
+  const box = $('th-' + art); box.textContent = '';
+  bilder[art].forEach((b, i) => {
+    const d = document.createElement('div'); d.className = 'thumb';
+    const im = document.createElement('img'); im.src = b.url; im.alt = 'Bild ' + (i + 1);
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = '×';
+    x.setAttribute('aria-label', 'Bild ' + (i + 1) + ' entfernen');
+    x.onclick = () => { URL.revokeObjectURL(b.url); bilder[art].splice(i, 1); zeichnen(art); };
+    d.append(im, x); box.append(d);
+  });
+}
+function melden(t) { $('fehler').textContent = t; $('fehler').style.display = t ? 'block' : 'none'; }
+['alt', 'wunschbilder'].forEach(art => $('in-' + art).addEventListener('change', async e => {
+  const dateien = [...e.target.files]; e.target.value = ''; melden('');
+  laden++; $('senden').disabled = true;
+  for (const f of dateien) {
+    if (bilder[art].length >= MAX) { melden('Es gehen höchstens ' + MAX + ' Bilder pro Feld.'); break; }
+    const b = await verkleinern(f);
+    if (b) bilder[art].push({ blob: b, url: URL.createObjectURL(b) });
+    else melden('„' + f.name + '“ konnte nicht gelesen werden. Bitte nimm ein JPG oder PNG.');
+    zeichnen(art);
+  }
+  if (!--laden) $('senden').disabled = false;
+  if (bilder.alt.length) $('w-alt').classList.remove('bad');
+}));
+
+// Hinweis verschwindet, sobald das Feld ausgefüllt wird
+$('f').addEventListener('input', e => { if (e.target.type !== 'file') e.target.closest('.bad')?.classList.remove('bad'); });
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault(); melden('');
+  const wert = id => $(id).value.trim();
+  const pruefen = {
+    alt: bilder.alt.length > 0, koerperstelle: wert('koerperstelle'), groesse: wert('groesse'),
+    geschichte: wert('geschichte'), vorname: wert('vorname'), nachname: wert('nachname'),
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(wert('email')), bedingungen: $('bedingungen').checked
+  };
+  let erstes = null;
+  for (const [k, ok] of Object.entries(pruefen)) {
+    $('w-' + k).classList.toggle('bad', !ok);
+    if (!ok && !erstes) erstes = $('w-' + k);
+  }
+  if (erstes) { erstes.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+
+  const fd = new FormData();
+  ['koerperstelle', 'groesse', 'geschichte', 'wunsch', 'vorname', 'nachname', 'email', 'instagram'].forEach(k => fd.append(k, wert(k)));
+  ['bedingungen', 'zeigen', 'angebot'].forEach(k => fd.append(k, $(k).checked ? 'ja' : 'nein'));
+  for (const art of ['alt', 'wunschbilder']) bilder[art].forEach((b, i) => fd.append(art, b.blob, art + '-' + (i + 1) + '.jpg'));
+
+  const btn = $('senden'); btn.disabled = true; btn.textContent = 'Wird gesendet …';
+  try {
+    const r = await fetch('/gewinnspiel', { method: 'POST', body: fd });
+    const j = await r.json().catch(() => ({}));
+    if (!j.ok) throw new Error(j.error || '');
+    $('mitmachen').hidden = true; $('danke').hidden = false; window.scrollTo(0, 0); $('danke-t').focus();
+  } catch (err) {
+    melden((err instanceof TypeError ? '' : err.message) || 'Das Senden hat nicht geklappt. Bitte prüfe deine Internetverbindung und versuch es noch einmal.');
+    btn.disabled = false; btn.textContent = 'Jetzt mitmachen';
+  }
+});
+</script>
+</body>
+</html>

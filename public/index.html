@@ -143,8 +143,24 @@ input.invalid,textarea.invalid{border-color:var(--err)}
     <p class="hdrsub">Coco Colours · Jena</p>
   </div>
 
+  <!-- Auswahl am Anfang -->
+  <div id="start">
+    <p class="step-q">Was möchtest du machen?</p>
+    <p class="step-hint">Wähle aus, wie es weitergeht</p>
+    <div class="opts">
+      <button type="button" class="opt" id="start-anfrage">
+        <span class="opt-ico">🖊️</span>
+        <span class="opt-body"><span class="opt-name">Tattoo-Anfrage stellen</span><span class="opt-desc">Neues Tattoo, Cover-up, Fresh-up oder Erweiterung</span></span>
+      </button>
+      <a class="opt" id="start-gewinnspiel" href="/gewinnspiel" style="text-decoration:none">
+        <span class="opt-ico">🖤</span>
+        <span class="opt-body"><span class="opt-name">Am Cover-up-Gewinnspiel teilnehmen</span><span class="opt-desc">Trine verschenkt ein Cover-up, mitmachen bis 17. Januar, 18 Uhr</span></span>
+      </a>
+    </div>
+  </div>
+
   <!-- Progress -->
-  <div class="prog-wrap">
+  <div class="prog-wrap" style="display:none">
     <div class="prog-bar" id="prog-bar"></div>
     <div class="prog-info">
       <span id="prog-step">Schritt 1 von 7</span>
@@ -153,7 +169,7 @@ input.invalid,textarea.invalid{border-color:var(--err)}
   </div>
 
   <!-- Form -->
-  <form id="form" novalidate>
+  <form id="form" novalidate style="display:none">
 
     <!-- S1: Bestandskunde -->
     <div class="step active" id="s1" data-title="Bestandskunde">
@@ -197,7 +213,7 @@ input.invalid,textarea.invalid{border-color:var(--err)}
           </button>
         </div>
       </div>
-      <div class="nav"><button type="button" class="btn btn-p" id="btn-next-1" disabled onclick="next()">Weiter →</button></div>
+      <div class="nav"><button type="button" class="btn btn-g" id="btn-back-start" onclick="zeigeAnfrage(false)">← Zurück</button><button type="button" class="btn btn-p" id="btn-next-1" disabled onclick="next()">Weiter →</button></div>
     </div>
 
     <!-- S2: Art des Tattoos -->
@@ -500,6 +516,20 @@ function showStep(n) {
 
 function next() { if (cur < TOTAL) { cur++; showStep(cur); } }
 function prev() { if (cur > 1)    { cur--; showStep(cur); } }
+
+// ── Auswahl am Anfang: Anfrage oder Gewinnspiel ──────────
+function zeigeAnfrage(an) {
+  document.getElementById('start').style.display = an ? 'none' : 'block';
+  document.querySelector('.prog-wrap').style.display = an ? '' : 'none';
+  document.getElementById('form').style.display = an ? '' : 'none';
+  window.scrollTo(0, 0);
+}
+document.getElementById('start-anfrage').addEventListener('click', () => zeigeAnfrage(true));
+// Nach Einsendeschluss ist die Seite wieder nur das Anfrageformular
+if (new Date() > new Date('2027-01-17T18:00:00+01:00')) {
+  document.getElementById('btn-back-start').style.display = 'none';
+  zeigeAnfrage(true);
+}
 
 // ── Option buttons ────────────────────────────────────────
 document.querySelectorAll('.opt[data-field]').forEach(btn => {

@@ -9,13 +9,14 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json({ limit: '5mb' }));
 
 // ── Resend E-Mail ───────────────────────────────────────────────
-async function sendMail({ to, subject, html, attachments = [] }) {
+async function sendMail({ to, subject, html, attachments = [], replyTo }) {
   const body = {
     from:        'Coco Colours <info@coco-colours.de>',
     to:          Array.isArray(to) ? to : [to],
     subject,
     html,
   };
+  if (replyTo) body.reply_to = replyTo;
   if (attachments.length > 0) {
     body.attachments = attachments.map(a => ({
       filename: a.filename,
@@ -385,6 +386,97 @@ app.post('/submit', upload.array('bilder', 10), async (req, res) => {
     res.status(500).json({ ok: false, error: err.message });
   }
 });
+// ── Cover-up-Gewinnspiel ────────────────────────────────────────
+const GEWINNSPIEL_ENDE = new Date('2027-01-17T18:00:00+01:00');
+
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+app.get('/gewinnspiel', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'gewinnspiel.html'));
+});
+
+const gewinnspielUpload = upload.fields([
+  { name: 'alt', maxCount: 6 },
+  { name: 'wunschbilder', maxCount: 6 },
+]);
+
+app.post('/gewinnspiel', (req, res, next) => {
+  // 5 Minuten Puffer für Einsendungen, die gerade noch hochladen
+  if (Date.now() > GEWINNSPIEL_ENDE.getTime() + 5 * 60 * 1000) {
+    return res.status(410).json({ ok: false, error: 'Das Gewinnspiel ist leider schon beendet.' });
+  }
+  gewinnspielUpload(req, res, err => {
+    if (err) {
+      console.error('Gewinnspiel Upload:', err.message);
+      return res.status(400).json({ ok: false, error: 'Die Bilder konnten nicht hochgeladen werden. Bitte versuch es mit weniger oder kleineren Bildern.' });
+    }
+    next();
+  });
+}, async (req, res) => {
+  const t = (k, max = 200) => String(req.body[k] ?? '').trim().slice(0, max);
+  const d = {
+    vorname: t('vorname', 100), nachname: t('nachname', 100), email: t('email'),
+    instagram: t('instagram', 100), koerperstelle: t('koerperstelle'), groesse: t('groesse'),
+    geschichte: t('geschichte', 5000), wunsch: t('wunsch', 3000),
+  };
+  const alt = req.files?.alt || [];
+  const wunschbilder = req.files?.wunschbilder || [];
+
+  const fehlt = !d.vorname || !d.nachname || !d.koerperstelle || !d.groesse || !d.geschichte
+    || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(d.email) || req.body.bedingungen !== 'ja';
+  if (fehlt) return res.status(400).json({ ok: false, error: 'Bitte fülle alle Pflichtfelder aus.' });
+  if (!alt.length) return res.status(400).json({ ok: false, error: 'Bitte lade mindestens ein Foto von deinem alten Tattoo hoch.' });
+
+  const endung = f => ({ 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/heic': 'heic' }[f.mimetype] || 'jpg');
+  const attachments = [
+    ...alt.map((f, i) => ({ filename: `altes-tattoo-${i + 1}.${endung(f)}`, content: f.buffer })),
+    ...wunschbilder.map((f, i) => ({ filename: `wunschbild-${i + 1}.${endung(f)}`, content: f.buffer })),
+  ];
+  const zeile = (l, v) => `<p style="margin:0 0 8px"><strong>${l}:</strong> ${esc(v) || '—'}</p>`;
+  const block = (l, v) => `<p style="margin:20px 0 4px"><strong>${l}</strong></p><p style="margin:0;white-space:pre-wrap">${esc(v) || '—'}</p>`;
+  const ja = k => (req.body[k] === 'ja' ? 'Ja' : 'Nein');
+
+  try {
+    await sendMail({
+      to:      process.env.RECIPIENT_EMAIL || 'info@coco-colours.de',
+      replyTo: d.email,
+      subject: `Cover-up-Gewinnspiel: ${d.vorname} ${d.nachname}`.replace(/[\r\n]+/g, ' '),
+      html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1a1a1a;max-width:600px">
+        <h2 style="margin:0 0 16px">Cover-up-Gewinnspiel</h2>
+        ${zeile('Name', `${d.vorname} ${d.nachname}`)}${zeile('E-Mail', d.email)}${zeile('Instagram', d.instagram)}
+        ${zeile('Körperstelle', d.koerperstelle)}${zeile('Größe', d.groesse)}
+        ${block('Geschichte', d.geschichte)}${block('Wunsch', d.wunsch)}
+        <p style="margin:20px 0 8px"><strong>Bilder im Anhang:</strong> ${alt.length} vom alten Tattoo, ${wunschbilder.length} Wunschbilder</p>
+        ${zeile('Fotos dürfen ohne Namen gezeigt werden', ja('zeigen'))}${zeile('Angebot per E-Mail erlaubt', ja('angebot'))}
+      </div>`,
+      attachments,
+    });
+  } catch (err) {
+    console.error('Gewinnspiel Mail:', err.message);
+    return res.status(500).json({ ok: false, error: 'Das Senden hat leider nicht geklappt. Bitte versuch es in ein paar Minuten noch einmal.' });
+  }
+
+  // Die Einsendung ist da. Eine fehlgeschlagene Bestätigung ändert daran nichts.
+  try {
+    await sendMail({
+      to: d.email,
+      subject: 'Deine Teilnahme am Cover-up-Gewinnspiel 🖤',
+      html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.7;color:#1a1a1a;max-width:560px">
+        <p>Hallo ${esc(d.vorname)},</p>
+        <p>danke für dein Vertrauen. Deine Fotos und deine Geschichte sind bei mir angekommen, und ich lese alles selbst.</p>
+        <p>Am 24. Januar gebe ich auf Instagram bei @trine_coco_lores bekannt, wer das Cover-up bekommt. Wenn du es bist, schreibe ich dir außerdem eine E-Mail.</p>
+        <p>Liebe Grüße aus Jena<br>Trine</p>
+        <p style="font-size:13px;color:#666">Coco Colours Tattoo &amp; Piercing, Teutonengasse 2, 07743 Jena<br>
+        <a href="https://anfrage.coco-colours.de/teilnahmebedingungen.html" style="color:#666">Teilnahmebedingungen und Datenschutz</a></p>
+      </div>`,
+    });
+  } catch (err) {
+    console.error('Gewinnspiel Bestätigung:', err.message);
+  }
+  res.json({ ok: true });
+});
+
 // ── Mietschuldenfreiheitsbescheinigung Endpoint ─────────────────
 
 // CORS-Preflight für links.coco-colours.de
